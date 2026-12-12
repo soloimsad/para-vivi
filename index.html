@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>uma cartinha pra você, vivi 💌🌸</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Dancing+Script:wght@500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=8" />
+</head>
+<body>
+  <!-- Lienzo animado de pétalos de cerezo, florzinhas e brilhos -->
+  <canvas id="petals-canvas" aria-hidden="true"></canvas>
+
+  <!-- Guirnaldas florais animadas nos cantos -->
+  <div class="floral-corner floral-corner--tl" aria-hidden="true">
+    <svg viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M12 18C52 38 92 42 138 22" stroke="#9EC4A5" stroke-width="3" stroke-linecap="round"/>
+      <path d="M18 14C34 62 36 108 18 158" stroke="#9EC4A5" stroke-width="3" stroke-linecap="round"/>
+      <ellipse cx="64" cy="42" rx="14" ry="7" transform="rotate(24 64 42)" fill="#B5D6BA"/>
+      <ellipse cx="102" cy="36" rx="13" ry="6.5" transform="rotate(-18 102 36)" fill="#9EC4A5"/>
+      <ellipse cx="38" cy="86" rx="14" ry="7" transform="rotate(72 38 86)" fill="#B5D6BA"/>
+      <ellipse cx="30" cy="126" rx="12" ry="6" transform="rotate(115 30 126)" fill="#9EC4A5"/>
+      <g class="bloom-sway" transform="translate(52 46)">
+        <circle cx="0" cy="-16" r="13" fill="#FFB8CE"/>
+        <circle cx="15" cy="-5" r="13" fill="#FFC8D9"/>
+        <circle cx="9" cy="13" r="13" fill="#FFB8CE"/>
+        <circle cx="-9" cy="13" r="13" fill="#FFC8D9"/>
+        <circle cx="-15" cy="-5" r="13" fill="#FFB8CE"/>
+        <circle cx="0" cy="0" r="8" fill="#FFE082"/>
+        <circle cx="0" cy="0" r="4" fill="#F4A261"/>
+      </g>
+      <g class="bloom-sway bloom-sway--slow" transform="translate(122 28) scale(0.72)">
+        <circle cx="0" cy="-16" r="13" fill="#F8A1BE"/>
+        <circle cx="15" cy="-5" r="13" fill="#FFBBD0"/>
+        <circle cx="9" cy="13" r="13" fill="#F8A1BE"/>
+        <circle cx="-9" cy="13" r="13" fill="#FFBBD0"/>
+        <circle cx="-15" cy="-5" r="13" fill="#F8A1BE"/>
+        <circle cx="0" cy="0" r="7" fill="#FFF1A8"/>
+      </g>
+      <g class="bloom-sway" transform="translate(26 112) scale(0.65)">
+        <circle cx="0" cy="-16" r="13" fill="#FFD1E0"/>
+        <circle cx="15" cy="-5" r="13" fill="#FFB5CC"/>
+        <circle cx="9" cy="13" r="13" fill="#FFD1E0"/>
+        <circle cx="-9" cy="13" r="13" fill="#FFB5CC"/>
+        <circle cx="-15" cy="-5" r="13" fill="#FFD1E0"/>
+        <circle cx="0" cy="0" r="7" fill="#FFE082"/>
+      </g>
+      <circle cx="152" cy="19" r="5" fill="#F48FB1"/>
+      <circle cx="17" cy="166" r="5" fill="#F48FB1"/>
+    </svg>
+  </div>
+
+  <div class="floral-corner floral-corner--br" aria-hidden="true">
+    <svg viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M12 18C52 38 92 42 138 22" stroke="#9EC4A5" stroke-width="3" stroke-linecap="round"/>
+      <path d="M18 14C34 62 36 108 18 158" stroke="#9EC4A5" stroke-width="3" stroke-linecap="round"/>
+      <ellipse cx="64" cy="42" rx="14" ry="7" transform="rotate(24 64 42)" fill="#B5D6BA"/>
+      <ellipse cx="102" cy="36" rx="13" ry="6.5" transform="rotate(-18 102 36)" fill="#9EC4A5"/>
+      <ellipse cx="38" cy="86" rx="14" ry="7" transform="rotate(72 38 86)" fill="#B5D6BA"/>
+      <ellipse cx="30" cy="126" rx="12" ry="6" transform="rotate(115 30 126)" fill="#9EC4A5"/>
+      <g class="bloom-sway" transform="translate(52 46)">
+        <circle cx="0" cy="-16" r="13" fill="#FFB8CE"/>
+        <circle cx="15" cy="-5" r="13" fill="#FFC8D9"/>
+        <circle cx="9" cy="13" r="13" fill="#FFB8CE"/>
+        <circle cx="-9" cy="13" r="13" fill="#FFC8D9"/>
+        <circle cx="-15" cy="-5" r="13" fill="#FFB8CE"/>
+        <circle cx="0" cy="0" r="8" fill="#FFE082"/>
+        <circle cx="0" cy="0" r="4" fill="#F4A261"/>
+      </g>
+      <g class="bloom-sway bloom-sway--slow" transform="translate(122 28) scale(0.72)">
+        <circle cx="0" cy="-16" r="13" fill="#F8A1BE"/>
+        <circle cx="15" cy="-5" r="13" fill="#FFBBD0"/>
+        <circle cx="9" cy="13" r="13" fill="#F8A1BE"/>
+        <circle cx="-9" cy="13" r="13" fill="#FFBBD0"/>
+        <circle cx="-15" cy="-5" r="13" fill="#F8A1BE"/>
+        <circle cx="0" cy="0" r="7" fill="#FFF1A8"/>
+      </g>
+      <g class="bloom-sway" transform="translate(26 112) scale(0.65)">
+        <circle cx="0" cy="-16" r="13" fill="#FFD1E0"/>
+        <circle cx="15" cy="-5" r="13" fill="#FFB5CC"/>
+        <circle cx="9" cy="13" r="13" fill="#FFD1E0"/>
+        <circle cx="-9" cy="13" r="13" fill="#FFB5CC"/>
+        <circle cx="-15" cy="-5" r="13" fill="#FFD1E0"/>
+        <circle cx="0" cy="0" r="7" fill="#FFE082"/>
+      </g>
+      <circle cx="152" cy="19" r="5" fill="#F48FB1"/>
+      <circle cx="17" cy="166" r="5" fill="#F48FB1"/>
+    </svg>
+  </div>
+
+  <!-- Áudio de fundo local (inicia automaticamente ao abrir o envelope) -->
+  <audio id="custom-audio" src="assets/musica.mp3" loop preload="auto"></audio>
+
+  <!-- Conteúdo principal -->
+  <main class="main-stage">
+    <!-- ETAPA 1: ENVELOPE ROSA INTERATIVO -->
+    <section class="envelope-stage" id="envelope-stage" aria-label="Envelope rosa fechado">
+      <div class="envelope-intro">
+        <span class="pill-badge" id="envelope-badge">você recebeu uma cartinha especial</span>
+        <h1 class="envelope-heading" id="envelope-recipient">para vivi</h1>
+      </div>
+
+      <div class="envelope-scene">
+        <!-- Snoopy com florzinha acompanhando o envelope -->
+        <div class="snoopy-peeker" aria-hidden="true">
+          <img src="assets/snoopy-flower.gif" alt="Snoopy segurando uma flor rosa" />
+        </div>
+
+        <!-- Florzinhas flutuantes ao redor -->
+        <span class="floating-deco floating-deco--1" aria-hidden="true">🌸</span>
+        <span class="floating-deco floating-deco--2" aria-hidden="true">🌷</span>
+        <span class="floating-deco floating-deco--3" aria-hidden="true">✿</span>
+        <span class="floating-deco floating-deco--4" aria-hidden="true">💗</span>
+
+        <!-- Envelope 3D clicável -->
+        <button class="envelope" id="envelope-btn" type="button" aria-label="Abrir cartinha rosa">
+          <span class="envelope-back"></span>
+
+          <span class="envelope-letter-preview" aria-hidden="true">
+            <span class="preview-flower">🌸</span>
+            <span class="preview-lines">
+              <span></span><span></span><span></span>
+            </span>
+          </span>
+
+          <span class="envelope-pocket-left" aria-hidden="true"></span>
+          <span class="envelope-pocket-right" aria-hidden="true"></span>
+          <span class="envelope-pocket-bottom" aria-hidden="true"></span>
+
+          <span class="envelope-flap" aria-hidden="true"></span>
+
+          <span class="wax-seal" aria-hidden="true">
+            <span class="wax-seal__inner">♥</span>
+          </span>
+        </button>
+      </div>
+
+      <p class="tap-hint" id="tap-hint">
+        toque no envelopinho para abrir sua carta
+      </p>
+    </section>
+
+    <!-- ETAPA 2: CARTINHA ABERTA COM FLORES E SNOOPY -->
+    <section class="letter-stage hidden" id="letter-stage" aria-label="Conteúdo da cartinha">
+      <article class="letter-paper">
+        <div class="washi-tape washi-tape--left" aria-hidden="true"></div>
+        <div class="washi-tape washi-tape--right" aria-hidden="true"></div>
+
+        <div class="letter-inner-border">
+          <div class="letter-header">
+            <div class="snoopy-hero-frame">
+              <img
+                src="assets/snoopy-abrazo-flores.gif"
+                alt="Snoopy abraçando o Woodstock cercado de flores rosas"
+                class="snoopy-hero-gif"
+              />
+            </div>
+
+            <div class="floral-divider" aria-hidden="true">
+              <span></span>
+              <svg width="26" height="16" viewBox="0 0 26 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M2 8C6 8 9 5 13 8C17 11 20 8 24 8" stroke="#e894b4" stroke-width="1.2" stroke-linecap="round"/>
+                <circle cx="13" cy="8" r="2.4" fill="#f3a6c3"/>
+              </svg>
+              <span></span>
+            </div>
+
+            <p class="letter-date" id="letter-date">com todo carinho</p>
+            <h2 class="letter-greeting" id="letter-greeting">oi, viiviiiiiss,</h2>
+          </div>
+
+          <div class="letter-body" id="letter-body"></div>
+
+          <div class="floral-divider floral-divider--soft" aria-hidden="true">
+            <span></span>
+            <svg width="26" height="16" viewBox="0 0 26 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M2 8C6 8 9 5 13 8C17 11 20 8 24 8" stroke="#e894b4" stroke-width="1.2" stroke-linecap="round"/>
+              <circle cx="13" cy="8" r="2.4" fill="#f3a6c3"/>
+            </svg>
+            <span></span>
+          </div>
+
+          <div class="snoopy-section">
+            <div class="polaroid-grid" id="polaroid-grid"></div>
+          </div>
+
+          <aside class="letter-ps" id="letter-ps"></aside>
+
+          <footer class="letter-footer">
+            <p class="letter-signature" id="letter-signature">com muito carinho, jarvis ou javis kkkk :3</p>
+          </footer>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <!-- Lightbox ao tocar numa Polaroid do Snoopy -->
+  <div class="lightbox hidden" id="polaroid-lightbox" role="dialog" aria-modal="true" aria-label="Foto ampliada do Snoopy">
+    <div class="lightbox__card">
+      <button type="button" class="icon-close-btn lightbox__close" id="close-lightbox-btn" aria-label="Fechar">✕</button>
+      <img id="lightbox-img" src="" alt="Snoopy animado" />
+      <p class="lightbox__caption" id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <!-- Toast discreto -->
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="config.js?v=8"></script>
+  <script src="app.js?v=8"></script>
+</body>
+</html>
